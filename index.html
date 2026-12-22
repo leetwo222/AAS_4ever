@@ -4060,7 +4060,7 @@ function renderMusicList(){
   else{const groups=[];list.forEach(m=>{const y=musicYear(m)||'날짜 미정';const g=groups[groups.length-1];if(g&&g.y===y)g.items.push(m);else groups.push({y,items:[m]});});
     html=groups.map(g=>`<div class="mu-year"><b>${esc(g.y)}</b><span>${g.items.length}곡</span><i></i></div><div class="mu-grid">${g.items.map(card).join('')}</div>`).join('');}
   const favs=S.music.filter(m=>m.fav).length;
-  $('#list').innerHTML=`<div class="mu-hero"><span class="mu-hero-disc"></span><div><b>우셉 플레이리스트</b><small>노래 ${S.music.length}곡 · 즐겨찾기 ${favs}곡</small></div><span class="mu-notes">♪ ♫ ♪</span>${mpList().length?`<span class="mu-hero-acts"><button class="btn primary" data-act="mp-all">▶ 전체 재생</button><button class="btn" data-act="mp-shuf">🔀 셔플</button></span>`:''}</div>${html}`;
+  $('#list').innerHTML=`<div class="mu-hero"><span class="mu-hero-disc"></span><div><b>우셉 플레이리스트</b><small>노래 ${S.music.length}곡 · 즐겨찾기 ${favs}곡</small></div><span class="mu-notes">♪ ♫ ♪</span>${mpList().length?`<span class="mu-hero-acts"><button class="btn primary" data-act="mp-all">▶ 전체 재생</button><button class="btn" data-act="mp-shuf">🔀 셔플</button><button class="btn" data-act="mp-yt" title="유튜브 앱에서 재생 (Premium: 광고 없음 · 화면 꺼도 재생)">↗ 유튜브 앱</button></span>`:''}</div>${html}`;
 }
 function editMusic(m){
   const isNew=!m;
@@ -4523,7 +4523,11 @@ function moMediaHTML(x,big){
     const e=extOf(u);
     if(['gif','webp','png','jpg','jpeg','avif'].includes(e))return `<img class="mo-bg" src="${esc(u)}" alt="" onerror="this.remove()"><img class="mo-fg" src="${esc(u)}" alt="" onerror="this.remove()">`;
     if(['mp4','webm','mov','m4v'].includes(e))return `<video class="mo-fg" src="${esc(u)}" muted loop playsinline autoplay preload="metadata"${big?' controls':''}></video>`;
-    const th=md&&md.thumb?purl(md.thumb):yt?`https://i.ytimg.com/vi/${yt}/hqdefault.jpg`:'';
+    const xi=xInfo(x);
+    if(xi&&xi.kind==='gif'&&xi.video)return `<video class="mo-fg" src="${esc(xi.video)}"${xi.thumb?` poster="${esc(xi.thumb)}"`:''} muted loop playsinline autoplay preload="metadata"${big?' controls':''}></video>`;
+    if(big&&xi&&xi.video)return `<video class="mo-fg" src="${esc(xi.video)}"${xi.thumb?` poster="${esc(xi.thumb)}"`:''} playsinline autoplay controls preload="metadata"></video>`;
+    if(xi&&xi.thumb&&!xi.video)return `<img class="mo-bg" src="${esc(xi.thumb)}" alt=""><img class="mo-fg" src="${esc(xi.thumb)}" alt="">`;
+    const th=xi&&xi.thumb?xi.thumb:md&&md.thumb?purl(md.thumb):yt?`https://i.ytimg.com/vi/${yt}/hqdefault.jpg`:'';
     return `<span class="mo-plat">${esc(platformOf(u)||'LINK')}</span>${th?`<img class="mo-cover" src="${th}" alt="" onerror="this.remove()">`:''}<span class="mo-play">▶</span>`;
   }
   if(!big&&moLines(x).length)return `<div class="mo-chatpv">${moLines(x).slice(0,3).map(l=>`<div class="mo-pl ${l.sp==='save'?'r':l.sp==='uu'?'l':'c'}"><span class="mo-av">${emj(spIcon(l.sp))}</span><span class="mo-pb">${esc(l.t)}</span></div>`).join('')}</div>`;
@@ -4570,10 +4574,38 @@ function renderMomentList(){
     &&(!ql||[x.title,x.memo,x.cat,...moLines(x).map(l=>l.t),(moMedia(x)||{}).title,...linkedEvents(x).map(e=>e.title)].join(' ').toLowerCase().includes(ql)))
     .sort((a,b)=>{const r=(a.date||'').localeCompare(b.date||'')||(a.created||0)-(b.created||0);return sort==='old'?r:-r;});
   const pg=pageOf('moments',list,12);
+  setTimeout(()=>xFillList(pg.items),50);
   $('#list').innerHTML=list.length?`<div class="mo-grid">${pg.items.map(moCard).join('')}</div>${pagerHTML('moments',pg)}`
     :`<div class="empty"><div class="em">🍿</div><p>${q||cat!=='전체'||who!=='all'||sort==='fav'?'조건에 맞는 떡밥이 없어요':'움짤 · 가로캠 · 직찍, 둘이 나눈 대화나 일화를 모아 볼까요? ♡'}</p><button class="btn primary" data-act="mo-new">＋ 떡밥 추가</button></div>`;
 }
 const xStatusId=u=>{const m=(u||'').match(/(?:^|\/\/|\.)(?:twitter|x)\.com\/[^/]+\/status(?:es)?\/(\d+)/);return m?m[1]:null;};
+/* X 영상 정보(썸네일·영상 파일) — 공개 미러 API(fxtwitter → vxtwitter) */
+const xMemo=new Map();
+async function xFetch(id){
+  if(xMemo.has(id))return xMemo.get(id);
+  const p=(async()=>{
+    const pick=(kind,video,thumb)=>thumb||video?{id,kind,video:video||'',thumb:thumb||''}:null;
+    try{const r=await fetch(`https://api.fxtwitter.com/i/status/${id}`);if(r.ok){const d=await r.json(),m=d&&d.tweet&&d.tweet.media;
+      if(m){const v=(m.videos||[])[0],ph=(m.photos||[])[0];if(v)return pick(v.type==='gif'?'gif':'video',v.url,v.thumbnail_url);if(ph)return pick('photo','',ph.url);}
+      if(d&&d.tweet)return {id,kind:'none',video:'',thumb:''};}}catch(_){}
+    try{const r=await fetch(`https://api.vxtwitter.com/i/status/${id}`);if(r.ok){const d=await r.json(),m=(d.media_extended||[])[0];
+      if(m)return pick(m.type==='gif'?'gif':m.type==='image'?'photo':'video',m.type==='image'?'':m.url,m.thumbnail_url||(m.type==='image'?m.url:''));
+      return {id,kind:'none',video:'',thumb:''};}}catch(_){}
+    return null;})();
+  xMemo.set(id,p);const v=await p;if(!v)xMemo.delete(id);return v;
+}
+const xInfo=x=>{const id=xStatusId(moUrl(x));return id&&x.xm&&x.xm.id===id?x.xm:null;};
+async function xEnsure(x){
+  const id=xStatusId(moUrl(x));if(!id||x.file||xInfo(x))return false;
+  const v=await xFetch(id);if(!v)return false;
+  x.xm=v;if((S.moments||[]).includes(x)){try{await save('moments',x);}catch(_){}}
+  return true;
+}
+let xFill=null;
+function xFillList(items){
+  const need=items.filter(x=>!x.file&&xStatusId(moUrl(x))&&!xInfo(x));if(!need.length||xFill)return;
+  xFill=Promise.all(need.map(x=>xEnsure(x).catch(()=>false))).then(r=>{xFill=null;if(r.some(Boolean)&&ui.tab==='moments')renderMomentList();});
+}
 function xWidgets(){
   if(window.twttr&&twttr.widgets&&twttr.widgets.createTweet)return Promise.resolve(twttr);
   if(xWidgets.p)return xWidgets.p;
@@ -4588,7 +4620,7 @@ function openMoment(id){
   const box=el('div',{class:'mo-view'});
   const mediaInner=moMediaHTML(x,true);
   box.innerHTML=`
-    ${hasM?(!x.file&&xStatusId(u)?`<div class="mo-x" data-x="${xStatusId(u)}"><div class="mo-x-load">X 게시물 불러오는 중…</div></div>`:x.file||['gif','webp','png','jpg','jpeg','avif','mp4','webm','mov','m4v'].includes(extOf(u))?`<div class="mo-media big">${mediaInner}</div>`:`<a class="mo-media big" href="${esc(href)}" target="_blank" rel="noopener" title="원본 보기">${mediaInner}</a>`):''}
+    ${hasM?(!x.file&&xStatusId(u)?((xi=>xi&&(xi.video||xi.thumb)?`<div class="mo-media big mo-xv">${mediaInner}</div>`:`<div class="mo-x" data-x="${xStatusId(u)}"><div class="mo-x-load">X 게시물 불러오는 중…</div></div>`)(xInfo(x))):x.file||['gif','webp','png','jpg','jpeg','avif','mp4','webm','mov','m4v'].includes(extOf(u))?`<div class="mo-media big">${mediaInner}</div>`:`<a class="mo-media big" href="${esc(href)}" target="_blank" rel="noopener" title="원본 보기">${mediaInner}</a>`):''}
     <div class="mv-meta">${whoBadge(x)}<span class="mo-catb">${MO_IC[x.cat]||'🍿'} ${esc(x.cat||'떡밥')}</span><span>${x.date?fmtDate(x.date):''}</span>${x.ts&&href?`<span>⏱ ${esc(x.ts)}</span>`:''}</div>
     ${ls.length?`<div class="mv-sec mo-chat-sec">${moChatHTML(ls)}</div>`:''}
     ${x.memo?`<div class="mv-sec"><h4>📝 일화 · 기록</h4><div class="mv-memo">${tsHTML(x.memo,u)}</div></div>`:''}
@@ -4604,10 +4636,19 @@ function openMoment(id){
     const m=e.target.closest('[data-md]');if(m){d.close();openMediaView(m.dataset.md);}
   });
   const d=modal(moTitle(x),box,{wide:true,backdropClose:true});
-  const xb=box.querySelector('.mo-x');
+  const xv=box.querySelector('.mo-xv video');
+  if(xv)xv.addEventListener('error',()=>{const w=xv.closest('.mo-xv');if(w){w.outerHTML=`<div class="mo-x" data-x="${xStatusId(u)}"><div class="mo-x-load">X 게시물 불러오는 중…</div></div>`;embedX();}},{once:true});
+  if(box.querySelector('.mo-x')){
+    if(xInfo(x))embedX();
+    else{let done=false;const go=ok=>{if(done)return;done=true;const xb=box.querySelector('.mo-x');if(!xb)return;const xi=xInfo(x);
+        if(ok&&xi&&(xi.video||xi.thumb)){xb.outerHTML=`<div class="mo-media big mo-xv">${moMediaHTML(x,true)}</div>`;const v=box.querySelector('.mo-xv video');if(v)v.addEventListener('error',()=>{const w=v.closest('.mo-xv');if(w){w.outerHTML=`<div class="mo-x" data-x="${xStatusId(u)}"><div class="mo-x-load">X 게시물 불러오는 중…</div></div>`;embedX();}},{once:true});}
+        else embedX();};
+      xEnsure(x).then(go,()=>go(false));setTimeout(()=>go(false),6000);}
+  }
+  function embedX(){const xb=box.querySelector('.mo-x');
   if(xb){const fallback=()=>{if(!xb.isConnected||xb.querySelector('iframe'))return;xb.outerHTML=`<a class="mo-media big" href="${esc(href)}" target="_blank" rel="noopener" title="원본 보기">${mediaInner}</a>`;};
     xWidgets().then(t=>t.widgets.createTweet(xb.dataset.x,xb,{align:'center',dnt:true,conversation:'none',lang:'ko',theme:document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}))
-      .then(n=>{const l=xb.querySelector('.mo-x-load');if(l)l.remove();if(!n)fallback();}).catch(fallback);}
+      .then(n=>{const l=xb.querySelector('.mo-x-load');if(l)l.remove();if(!n)fallback();}).catch(fallback);}}
 }
 /* 대화 입력: 🦋 우우 / 🐱 세이브 / 💬 기타 */
 function chatBuilder(initial){
@@ -4709,7 +4750,7 @@ function homeMomentHTML(){
     </div>
   </div>`;
 }
-const moImg=x=>x.file&&!isVid(x.file)?purl(x.file):(()=>{const u=moUrl(x),yt=ytId(u),md=moMedia(x);return md&&md.thumb?purl(md.thumb):yt?`https://i.ytimg.com/vi/${yt}/mqdefault.jpg`:['gif','webp','png','jpg','jpeg'].includes(extOf(u))?u:'';})();
+const moImg=x=>x.file&&!isVid(x.file)?purl(x.file):(()=>{const u=moUrl(x),yt=ytId(u),md=moMedia(x),xi=xInfo(x);return xi&&xi.thumb?xi.thumb:md&&md.thumb?purl(md.thumb):yt?`https://i.ytimg.com/vi/${yt}/mqdefault.jpg`:['gif','webp','png','jpg','jpeg'].includes(extOf(u))?u:'';})();
 /* 예전 어록 → 떡밥 '대화'로 옮기기 (한 번만, 원본은 남겨 둬요) */
 async function migrateMoments(){
   if(settings.momentsMigrated)return false;
@@ -4971,11 +5012,16 @@ const MP_IC={
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>',
   down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>'
 };
+/* 유튜브 앱(Premium: 광고 없음·백그라운드 재생)으로 플레이리스트 통째로 넘기기 */
+function mpYtListUrl(){mpRebuild();const ids=mp.order.map(id=>S.music.find(m=>m.id===id)).filter(Boolean).map(mpVid);
+  let i=Math.max(0,mp.order.indexOf(mp.cur));const rot=[...ids.slice(i),...ids.slice(0,i)].slice(0,50);
+  return rot.length?`https://www.youtube.com/watch_videos?video_ids=${rot.join(',')}`:'';}
+function mpOpenYt(){const u=mpYtListUrl();if(!u)return;mpPause();const a=el('a',{href:u,target:'_blank',rel:'noopener','data-ext':'1'});document.body.append(a);a.click();a.remove();}
 function mpInit(){
   if($('#mp'))return;
   const bar=el('div',{id:'mp',class:'mp',hidden:''});
   bar.innerHTML=`
-    <div class="mp-q" hidden><div class="mp-qh"><b>🎵 플레이리스트</b><small class="mp-qn"></small><button class="icon-btn" data-mp="qclose" aria-label="닫기">✕</button></div><ol class="mp-ql"></ol></div>
+    <div class="mp-q" hidden><div class="mp-qh"><b>🎵 플레이리스트</b><small class="mp-qn"></small><button class="btn" data-mp="ytapp" title="유튜브 앱에서 이 순서대로 재생 (Premium 적용)" style="padding:6px 10px;font-size:12px">↗ 유튜브로</button><button class="icon-btn" data-mp="qclose" aria-label="닫기">✕</button></div><ol class="mp-ql"></ol></div>
     <div class="mp-in">
       <div class="mp-vid"><div id="mp-yt"></div><span class="mp-vph">🎵</span></div>
       <div class="mp-info" data-mp="song" title="노래 보기"><b class="mp-tt">우셉 플레이리스트</b><small class="mp-sub">▶를 눌러 재생해요</small></div>
@@ -5013,6 +5059,7 @@ function mpInit(){
     else if(k==='min'){bar.classList.toggle('mini');document.body.classList.toggle('mp-mini',bar.classList.contains('mini'));}
     else if(k==='song'){if(bar.classList.contains('mini')){bar.classList.remove('mini');document.body.classList.remove('mp-mini');return;}const m=mpSong();if(m)editMusic(m);}
     else if(k==='pick'){mpPlay(b.dataset.id);}
+    else if(k==='ytapp'){mpOpenYt();}
   });
   mpRefresh();
 }
@@ -5523,6 +5570,7 @@ const ACT={
   'music-new':()=>editMusic(),
   'music-edit':a=>editMusic(S.music.find(m=>m.id===a.dataset.id)),
   'mu-play':a=>{mpPlay(a.dataset.id);},
+  'mp-yt':()=>mpOpenYt(),
   'mp-all':()=>{mp.pref.shuffle=false;mpSavePref();mp.order=[];mpRebuild();if(mp.order.length)mpPlay(mp.order[0]);},
   'mp-shuf':()=>{mp.pref.shuffle=true;mpSavePref();mp.cur=null;mp.order=mpShuffle(mpList().map(m=>m.id));if(mp.order.length)mpPlay(mp.order[0]);},
   'mu-cover':a=>{const m=S.music.find(x=>x.id===a.dataset.id);if(!m)return;const u=musicMvUrl(m)||m.url;if(ytId(u))openPlayer(u);else editMusic(m);},
