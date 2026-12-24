@@ -4017,10 +4017,12 @@ async function ytCoverBlob(id){
     return await new Promise(r=>c.toBlob(b=>r(b),'image/jpeg',.88));}catch(_){return null;}
 }
 const _ytTried=new Set();
+/* 커버용 유튜브 영상: 듣기 링크가 유튜브면 그것, 아니면 뮤직비디오 링크 */
+const coverYt=m=>ytId(m.url)||ytId(m.mvUrl);
 const blobSize=b=>new Promise(r=>{const u=URL.createObjectURL(b),i=new Image();i.onload=()=>{r([i.naturalWidth,i.naturalHeight]);URL.revokeObjectURL(u);};i.onerror=()=>r([0,0]);i.src=u;});
 async function backfillMusicCovers(){
   const redo=!settings.musicCover169;
-  for(const m of S.music){const yt=ytId(m.url);if(!yt||_ytTried.has(m.id))continue;
+  for(const m of S.music){const yt=coverYt(m);if(!yt||_ytTried.has(m.id))continue;
     if(m.cover){if(!redo||m.coverAuto===false)continue;const[w,h]=await blobSize(m.cover);if(!(w===h&&(w===640||w===270)))continue;}
     _ytTried.add(m.id);
     const b=await ytCoverBlob(yt);if(b){m.cover=b;m.coverAuto=true;await save('music',m);if(ui.tab==='music')renderMusicList();}}
@@ -4033,7 +4035,7 @@ function renderMusicList(){
   const list=S.music.filter(m=>(type==='전체'||m.type===type)&&(who==='all'||whoOf(m)===who)&&(sort!=='fav'||m.fav)&&(!ql||[m.title,m.album,m.ostOf,m.memo,m.lyric].join(' ').toLowerCase().includes(ql)))
     .sort((a,b)=>sort==='old'?key(a).localeCompare(key(b)):key(b).localeCompare(key(a))||(b.created||0)-(a.created||0));
   if(!list.length){$('#list').innerHTML=`<div class="empty"><div class="em">🎵</div><p>${q||type!=='전체'||who!=='all'||sort==='fav'?'조건에 맞는 노래가 없어요':'우셉이 부른 노래를 모아 볼까요? 싱글, OST, 앨범 수록곡 모두요 ♡'}</p><button class="btn primary" data-act="music-new">＋ 노래 추가</button></div>`;return;}
-  const card=m=>{const yt=ytId(m.url),src=m.cover?purl(m.cover):yt?`https://i.ytimg.com/vi/${yt}/hqdefault.jpg`:'';
+  const card=m=>{const yt=coverYt(m),src=m.cover?purl(m.cover):yt?`https://i.ytimg.com/vi/${yt}/hqdefault.jpg`:'';
     const sub=m.type==='OST'&&m.ostOf?`🎬 ${m.ostOf} OST`:m.album?`💿 ${m.album}`:'';
     const dl=m.date?fmtDate(m.date):musicYear(m);
     return `<div class="card mu-card${m.fav?' is-fav':''}">
@@ -4084,9 +4086,9 @@ function editMusic(m){
     ],
     onSave:async v=>{
       const perfs=v.perfs||[];delete v.perfs;
-      const yt=ytId(v.url);let auto=false;
+      const yt=coverYt(v);let auto=false;
       if(v.cover&&m&&v.cover!==m.cover)v.coverAuto=false;
-      if(yt&&(!v.cover||(v.coverAuto&&m&&ytId(m.url)!==yt))){const b=await ytCoverBlob(yt);if(b){v.cover=b;v.coverAuto=true;auto=true;}}
+      if(yt&&(!v.cover||(v.coverAuto&&m&&coverYt(m)!==yt))){const b=await ytCoverBlob(yt);if(b){v.cover=b;v.coverAuto=true;auto=true;}}
       await save('music',v);await syncPerfLinks(v,perfs);
       toast(auto?'저장했어요 🎵 유튜브 썸네일을 커버로 넣었어요':v.date&&!v.noCal?'저장했어요 🎵 발매일이 캘린더에 들어갔어요':'저장했어요 🎵');render();},
     onDelete:isNew?null:async()=>{await removeItem('music',m.id);render();}
