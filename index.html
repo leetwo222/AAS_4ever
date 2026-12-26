@@ -525,6 +525,9 @@ button.ev-link:hover{filter:brightness(.97);transform:translateY(-1px)}
 .who-cp{background:var(--grad);color:#fff}
 .who-uu{background:color-mix(in srgb,#4d8dff 16%,var(--card));color:color-mix(in srgb,#4d8dff 80%,var(--text))}
 .who-save{background:color-mix(in srgb,#ff8a4c 18%,var(--card));color:color-mix(in srgb,#ff8a4c 80%,var(--text))}
+.my-ev-btn{background:color-mix(in srgb,#ff7a1a 14%,var(--card));color:color-mix(in srgb,#e2620a 85%,var(--text));border-color:transparent}
+.evv-link{align-self:flex-start;margin:2px 0 4px}
+.who-me{background:color-mix(in srgb,#ff7a1a 18%,var(--card));color:color-mix(in srgb,#e2620a 85%,var(--text))}
 .who-dexx{background:color-mix(in srgb,#7c5cff 18%,var(--card));color:color-mix(in srgb,#7c5cff 80%,var(--text))}
 .dx-tag{font-size:.82em;font-weight:900;letter-spacing:-.2px}
 .who-filter{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px;padding:4px;border-radius:999px;background:var(--soft);width:fit-content;max-width:100%}
@@ -1573,7 +1576,7 @@ dialog.modal.ym-dlg{width:min(380px,calc(100vw - 24px));max-width:380px}
     <button data-tab="media"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6.6" width="18" height="13.4" rx="3.6" fill="currentColor" fill-opacity=".18"/><path d="M8.6 3 12 6.4 15.4 3"/><path d="M10.4 10.4v5.6l4.7-2.8z" fill="currentColor"/></svg><span>미디어</span></button>
     <button data-tab="filmo"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9.6" width="17" height="10.9" rx="2.6" fill="currentColor" fill-opacity=".18"/><path d="M3.9 9.4 19.3 5.3l-.8-3-15.4 4.1z"/><path d="M8.2 5.7l1.9 2.3M12.9 4.5l1.9 2.3"/><path d="M12 11.8L12.85 13.93L15.14 14.08L13.38 15.55L13.94 17.77L12 16.55L10.06 17.77L10.62 15.55L8.86 14.08L11.15 13.93z" fill="currentColor" stroke="none"/></svg><span>필모</span></button>
     <button data-tab="music"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5.5l11-2.2V15"/><ellipse cx="6.4" cy="18" rx="2.9" ry="2.3" fill="currentColor" fill-opacity=".18"/><ellipse cx="17.4" cy="15" rx="2.9" ry="2.3" fill="currentColor" fill-opacity=".18"/><path d="M14.5 11.6c-1.87 -1.36 -3 -2.39 -3 -3.61a1.5 1.5 0 0 1 3 -0.31a1.5 1.5 0 0 1 3 0.31c0 1.23 -1.12 2.25 -3 3.61z" fill="currentColor" stroke="none"/></svg><span>음악</span></button>
-    <button data-tab="moments"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="6.5" width="16.4" height="11.5" rx="3"/><path d="M9.5 10.2l4 2.1-4 2.1z"/><path d="M19.6 2.4l.55 1.35 1.35.55-1.35.55-.55 1.35-.55-1.35-1.35-.55 1.35-.55z"/></svg><span>떡밥</span></button>
+    <button data-tab="moments"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="6.5" width="16.4" height="11.5" rx="3"/><path d="M9.5 10.2l4 2.1-4 2.1z"/><path d="M19.6 2.4l.55 1.35 1.35.55-1.35.55-.55 1.35-.55-1.35-1.35-.55 1.35-.55z"/></svg><span>일상</span></button>
   </nav>
 </header>
 <main id="main"></main>
@@ -1829,11 +1832,14 @@ const saveViews=()=>{try{localStorage.setItem('auausave.views',JSON.stringify({c
 const main=$('#main');
 
 const GRAY_C='#9a92a3';
-const DEF_EV_TYPES=['스케줄','방송','시리즈','라이브','공연','발매','팬사인회','기념일','생일','기타'];
-const DEF_EV_COLOR={스케줄:'var(--accent)',방송:'#25a99a',시리즈:'#5bb04f',라이브:'#14b0d6',공연:'#3d84f5',발매:'#8a6cff',팬사인회:'#e0569a',기념일:'#f0a020',생일:'#ff5470',기타:'#9a92a3'};
+const DEF_EV_TYPES=['스케줄','방송','시리즈','라이브','공연','발매','팬사인회','기념일','생일','티켓팅','기타'];
+const DEF_EV_COLOR={스케줄:'var(--accent)',방송:'#25a99a',시리즈:'#5bb04f',라이브:'#14b0d6',공연:'#3d84f5',발매:'#8a6cff',팬사인회:'#e0569a',기념일:'#f0a020',생일:'#ff5470',티켓팅:'#ff7a1a',기타:'#9a92a3'};
 const DEF_MEDIA_CATS=['무대','음악방송','예능','자체컨텐츠','라이브','인터뷰','직캠','뮤직비디오','라디오','비하인드','기타'];
 let EV_TYPES=[...DEF_EV_TYPES],EV_COLOR={...DEF_EV_COLOR},MEDIA_CATS=[...DEF_MEDIA_CATS];
 function applyCats(){
+  if(Array.isArray(settings.evTypes)&&settings.evTypes.length&&!settings.evTicketAdded){settings.evTicketAdded=true;
+    if(!settings.evTypes.some(x=>x.name==='티켓팅')){const i=settings.evTypes.findIndex(x=>x.name==='기타');settings.evTypes.splice(i<0?settings.evTypes.length:i,0,{name:'티켓팅',color:'#ff7a1a'});}
+    try{saveSettings();}catch(_){}}
   if(Array.isArray(settings.evTypes)&&settings.evTypes.length){EV_TYPES=settings.evTypes.map(x=>x.name);EV_COLOR=Object.fromEntries(settings.evTypes.map(x=>[x.name,x.color||GRAY_C]));}
   else{EV_TYPES=[...DEF_EV_TYPES];EV_COLOR={...DEF_EV_COLOR};}
   MEDIA_CATS=Array.isArray(settings.mediaCats)&&settings.mediaCats.length?[...settings.mediaCats]:[...DEF_MEDIA_CATS];
@@ -1926,8 +1932,8 @@ function eventsOn(ds){
 }
 const whoOf=e=>e.who||'cp';
 const memberName=id=>{const m=MEMBERS.find(x=>x.id===id);return prof(id).name||(m?m.name:id);};
-const whoLabel=w=>w==='cp'?'CP':w==='dexx'?'DEXX':memberName(w);
-const WHO_ICON={cp:'💞',dexx:'🎤'};
+const whoLabel=w=>w==='cp'?'CP':w==='dexx'?'DEXX':w==='me'?'내 일정':memberName(w);
+const WHO_ICON={cp:'💞',dexx:'🎤',me:'📌'};
 const whoTag=w=>WHO_ICON[w]||(prof(w).emoji||memberName(w).slice(0,1));
 /* 기기마다 이모지 그림이 달라서(예: 윈도우 🦋는 주황 나비) 멤버 상징 이모지는 Twemoji 그림으로 통일. 인터넷이 없으면 기기 이모지로 표시 */
 const EMJ_SRC=[c=>`https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/${c}.svg`,c=>`https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/${c}.svg`];
@@ -2022,8 +2028,8 @@ function evItem(e,ds,dd){
   </button>`;
 }
 const whoOpts=()=>[['cp','💞 CP (우우 · 세이브 함께)'],...MEMBERS.map(mm=>[mm.id,`${prof(mm.id).emoji?prof(mm.id).emoji+' ':''}${memberName(mm.id)}`]),['dexx','🎤 DEXX']];
-const whoFilterHTML=(cur,act)=>`<div class="who-filter">${['all','cp',...MEMBERS.map(mm=>mm.id),'dexx'].map(v=>`<button class="${cur===v?'on':''}" data-act="${act}" data-v="${v}">${v==='all'?'전체':whoTagH(v)+' '+esc(whoLabel(v))}</button>`).join('')}</div>`;
-const whoOptions=()=>[['cp','💞 CP 스케줄 (우우 · 세이브 함께)'],...MEMBERS.map(m=>[m.id,`${prof(m.id).emoji?prof(m.id).emoji+' ':''}${memberName(m.id)} 개인 스케줄`]),['dexx',`🎤 DEXX 스케줄 (${memberName('uu')} 그룹)`]];
+const whoFilterHTML=(cur,act,me)=>`<div class="who-filter">${['all','cp',...MEMBERS.map(mm=>mm.id),'dexx',...(me?['me']:[])].map(v=>`<button class="${cur===v?'on':''}" data-act="${act}" data-v="${v}">${v==='all'?'전체':whoTagH(v)+' '+esc(whoLabel(v))}</button>`).join('')}</div>`;
+const whoOptions=()=>[['cp','💞 CP 스케줄 (우우 · 세이브 함께)'],...MEMBERS.map(m=>[m.id,`${prof(m.id).emoji?prof(m.id).emoji+' ':''}${memberName(m.id)} 개인 스케줄`]),['dexx',`🎤 DEXX 스케줄 (${memberName('uu')} 그룹)`],['me','📌 내 일정 (티켓팅 · 예매 · 굿즈 마감 등)']];
 function editEvent(ev,preset,extra){
   const isNew=!ev;
   let fd,linkBox=null;
@@ -2050,13 +2056,14 @@ function editEvent(ev,preset,extra){
   }
   fd=openForm({extra:linkBox,title:isNew?'일정 · 기념일 추가':'일정 수정',value:ev||{date:preset||today(),type:EV_TYPES[0],who:'cp',...(extra||{})},
     fields:[
-      {key:'title',label:'제목',required:true,placeholder:'예) 음악방송 출연, 데뷔일, 컴백'},
+      {key:'title',label:'제목',required:true,placeholder:'예) 음악방송 출연, 데뷔일, 컴백 · 내 일정: 팬미팅 티켓팅'},
       {key:'who',label:'누구의 스케줄?',type:'select',options:whoOptions()},
       {key:'date',label:'날짜',type:'date',required:true,half:true},
       {key:'time',label:'시간',type:'time',half:true},
       {key:'type',label:'분류',type:'select',options:EV_TYPES,half:true,onchange:(v,form)=>{
         if(v==='기념일'||v==='생일'){const cb=form.querySelector('input[name=yearly]');if(cb)cb.checked=true;}}},
-      {key:'place',label:'장소 / 채널',half:true,placeholder:'예) KBS2, 올림픽홀'},
+      {key:'place',label:'장소 / 채널 / 예매처',half:true,placeholder:'예) KBS2, 올림픽홀, 인터파크'},
+      {key:'link',label:'🔗 링크 (예매 페이지 · 공지)',type:'url',placeholder:'https://',show:v=>v.who==='me'||v.type==='티켓팅'||!!v.link},
       {key:'yearly',label:'반복',type:'checkbox',hint:'매년 반복 (기념일 · 생일)'},
       {key:'star',label:'중요',type:'checkbox',hint:'⭐ 중요 스케줄로 강조해서 보여주기'},
       {key:'canceled',label:'취소',type:'checkbox',hint:'🚫 취소된 스케줄이에요 (줄 그어서 표시)'},
@@ -2309,7 +2316,7 @@ function upcomingYearly(e){
   for(const y of[t.getFullYear(),t.getFullYear()+1]){const ds=`${y}-${md}`;if(ds>=today()&&ds>e.date)return diffDays(today(),ds);}
   return null;
 }
-const HERO_MSGS=['오늘도 우셉 생각하는 중 ♡','덕질은 행복이에요 ✨','최애가 웃으면 나도 웃어요 🫧','오늘의 떡밥을 기다리는 중 🍓','우셉 영원해 💞','좋아하는 마음은 반짝반짝 ⭐','스밍은 사랑이에요 🎧','덕분에 오늘도 힘내요 🌷','사랑해 우셉 🎀','하루 한 번 최애 충전 🔋'];
+const HERO_MSGS=['오늘도 우셉 생각하는 중 ♡','덕질은 행복이에요 ✨','최애가 웃으면 나도 웃어요 🫧','오늘의 일상을 기다리는 중 🍓','우셉 영원해 💞','좋아하는 마음은 반짝반짝 ⭐','스밍은 사랑이에요 🎧','덕분에 오늘도 힘내요 🌷','사랑해 우셉 🎀','하루 한 번 최애 충전 🔋'];
 function heroHTML(d){
   const h=d.getHours();
   const autoHello=h<5?'새벽에도 덕질 중 🌙':h<11?'좋은 아침이에요 ☀️':h<17?'오늘도 덕질 화이팅 ✨':h<21?'오늘 하루도 수고했어요 🌷':'꿈에서도 만나요 💤';
@@ -2444,10 +2451,11 @@ function renderCalendar(){
         <button class="icon-btn" data-act="cal-next" aria-label="다음 달">›</button>
         <button class="btn sm ghost" data-act="cal-today">오늘</button>
         <span class="grow"></span>
+        <button class="btn sm my-ev-btn" data-act="ev-add-me" title="티켓팅 · 예매 · 굿즈 마감 같은 내 일정 추가">📌 내 일정</button>
         <div class="view-tog"><button class="${listMode?'':'on'}" data-act="cal-view" data-v="month">📅 달력</button><button class="${listMode?'on':''}" data-act="cal-view" data-v="list">📋 리스트</button></div>
         <button class="btn sm primary" data-act="ev-add" data-date="${listMode?(t.slice(0,7)===`${y}-${String(m+1).padStart(2,'0')}`?t:`${y}-${String(m+1).padStart(2,'0')}-01`):sel}">＋ 일정</button>
       </div>
-      <div class="cal-filters">${whoFilterHTML(ui.cal.who,'cal-who')}<button class="star-filter${ui.cal.star?' on':''}" data-act="cal-star" title="중요 스케줄만 보기">⭐ 중요만</button></div>
+      <div class="cal-filters">${whoFilterHTML(ui.cal.who,'cal-who',true)}<button class="star-filter${ui.cal.star?' on':''}" data-act="cal-star" title="중요 스케줄만 보기">⭐ 중요만</button></div>
       <div class="type-filter${calTypes().length?' act':''}"><span class="tf-l">분류</span><button class="tf-b${calTypes().length?'':' on'}" data-act="cal-type" data-v="">전체</button>${EV_TYPES.map(k=>`<button class="tf-b${calTypes().includes(k)?' on':''}" data-act="cal-type" data-v="${esc(k)}" style="--c:${EV_COLOR[k]||GRAY_C}"><i></i>${esc(k)}</button>`).join('')}<button class="tf-edit" data-act="cats-ev" title="분류 이름 · 색 편집">✏️ 편집</button></div>
       ${listMode?calListHTML(y,m):`<div class="wd">${[...WD].map((w,i)=>`<span class="${i===0?'sun':i===6?'sat':''}">${w}</span>`).join('')}</div>
       <div class="grid">${cells}</div>`}
@@ -4159,7 +4167,7 @@ async function openSettings(){
       el('div',{style:'display:flex;gap:8px;flex-wrap:wrap'},
         el('button',{class:'btn primary',onclick:exportData},'⤓ 백업 파일 저장'),
         el('button',{class:'btn',onclick:()=>impIn.click()},'⤒ 백업 불러오기'),impIn)),
-    el('div',{class:'set-sec'},el('h4',{},'⚠️ 초기화'),el('p',{},'모든 일정 · 게시물 · 미디어 · 필모 · 음악 · 덕질일기 · 떡밥 · 프로필 · 스티커를 지워요. 되돌릴 수 없어요.'),
+    el('div',{class:'set-sec'},el('h4',{},'⚠️ 초기화'),el('p',{},'모든 일정 · 게시물 · 미디어 · 필모 · 음악 · 덕질일기 · 일상 · 프로필 · 스티커를 지워요. 되돌릴 수 없어요.'),
       el('button',{class:'btn danger',onclick:async()=>{if(!confirm('정말 모든 데이터를 지울까요?'))return;if(!confirm('한 번 더 확인할게요. 백업은 하셨나요? 정말 지울까요?'))return;
         const before=allKeys();for(const s of DATA){await tx(s,'readwrite',st=>st.clear());S[s]=[];}settings.quotes=[];settings.bucket=[];await saveSettings();await cloudBulkReplaced(before);toast('초기화했어요');d.close();render();}},'전체 삭제')),
     el('div',{class:'m-actions'},el('span',{class:'grow'}),el('button',{class:'btn primary',onclick:async()=>{
@@ -4497,7 +4505,7 @@ function cloudSettingsSec(){
   return sec;
 }
 
-/* ========== 떡밥 (움짤 · 가로캠 · 직찍 · 대화 · 일화) ========== */
+/* ========== 일상 (움짤 · 가로캠 · 직찍 · 대화 · 일화) ========== */
 const MO_CATS=['움짤','가로캠','직찍','영상','대화','일화','기록','기타'];
 const MO_IC={움짤:'🎞️',가로캠:'📹',직찍:'📸',영상:'🎬',대화:'💬',일화:'🍯',기록:'📝',기타:'📌'};
 const MO_VIDEO_MAX=150*1048576;
@@ -4511,7 +4519,7 @@ const SP_DEF={uu:'🦋',save:'🐱'};
 const spIcon=sp=>sp==='uu'||sp==='save'?(prof(sp).emoji||SP_DEF[sp]):'💬';
 const spName=(l)=>l.sp==='uu'||l.sp==='save'?memberName(l.sp):(l.name||'');
 const moLines=x=>(x.lines||[]).filter(l=>l&&(l.t||'').trim());
-const moTitle=x=>x.title||(moLines(x)[0]?.t)||(x.memo||'').split('\n')[0]||`${MO_IC[x.cat]||'🍿'} ${x.cat||'떡밥'}`;
+const moTitle=x=>x.title||(moLines(x)[0]?.t)||(x.memo||'').split('\n')[0]||`${MO_IC[x.cat]||'☕'} ${x.cat||'일상'}`;
 const isVid=b=>b&&/^video\//.test(b.type||'');
 const extOf=u=>(u.split(/[?#]/)[0].match(/\.(\w{2,5})$/)||[])[1]?.toLowerCase()||'';
 /* 미디어 표시 (가로 16:9) */
@@ -4534,7 +4542,7 @@ function moMediaHTML(x,big){
   }
   if(!big&&moLines(x).length)return `<div class="mo-chatpv">${moLines(x).slice(0,3).map(l=>`<div class="mo-pl ${l.sp==='save'?'r':l.sp==='uu'?'l':'c'}"><span class="mo-av">${emj(spIcon(l.sp))}</span><span class="mo-pb">${esc(l.t)}</span></div>`).join('')}</div>`;
   if(!big&&x.memo)return `<div class="mo-memopv">${esc(x.memo)}</div>`;
-  return big?'':`<span class="mo-ph">${MO_IC[x.cat]||'🍿'}</span>`;
+  return big?'':`<span class="mo-ph">${MO_IC[x.cat]||'☕'}</span>`;
 }
 const moHasMedia=x=>!!(x.file||moUrl(x));
 function moChatHTML(lines){
@@ -4548,7 +4556,7 @@ function moCard(x){
   const first=hasM&&l1?`<span class="mo-av s">${emj(spIcon(l1.sp))}</span>${esc(l1.t)}${ls.length>lo+1?` <b class="mo-more">+${ls.length-lo-1}</b>`:''}`
     :hasM&&x.memo?esc(x.memo.split('\n')[0]):'';
   return `<article class="card mo-card${x.fav?' is-fav':''}">
-    <div class="mo-media${hasM?'':' nomedia'}" data-act="mo-view" data-id="${x.id}">${moMediaHTML(x)}<span class="mo-cat">${MO_IC[x.cat]||'🍿'} ${esc(x.cat||'떡밥')}</span>${href&&!x.file?'':''}</div>
+    <div class="mo-media${hasM?'':' nomedia'}" data-act="mo-view" data-id="${x.id}">${moMediaHTML(x)}<span class="mo-cat">${MO_IC[x.cat]||'☕'} ${esc(x.cat||'일상')}</span>${href&&!x.file?'':''}</div>
     <div class="mo-body" data-act="mo-view" data-id="${x.id}">
       <h4 title="${esc(moTitle(x))}">${esc(moTitle(x))}</h4>
       <div class="mo-line">${first}</div>
@@ -4561,8 +4569,8 @@ function renderMoments(){
   main.innerHTML=`<div class="toolbar">
       <input class="search" type="search" placeholder="제목 · 대화 · 일화 검색" value="${esc(ui.moments.q)}" data-search="moments">
       <select class="sort" data-sort="moments"><option value="new">최신순</option><option value="old">오래된순</option><option value="fav">즐겨찾기만</option></select>
-      ${moList().length?'<button class="btn" data-act="mo-random">🎲 랜덤 떡밥</button>':''}
-      <button class="btn primary" data-act="mo-new">＋ 떡밥 추가</button>
+      ${moList().length?'<button class="btn" data-act="mo-random">🎲 랜덤 일상</button>':''}
+      <button class="btn primary" data-act="mo-new">＋ 일상 추가</button>
     </div>
     ${whoFilterHTML(ui.moments.who,'mo-who')}
     ${chips('moments','cat',['전체',...MO_CATS])}
@@ -4578,7 +4586,7 @@ function renderMomentList(){
   const pg=pageOf('moments',list,12);
   setTimeout(()=>xFillList(pg.items),50);
   $('#list').innerHTML=list.length?`<div class="mo-grid">${pg.items.map(moCard).join('')}</div>${pagerHTML('moments',pg)}`
-    :`<div class="empty"><div class="em">🍿</div><p>${q||cat!=='전체'||who!=='all'||sort==='fav'?'조건에 맞는 떡밥이 없어요':'움짤 · 가로캠 · 직찍, 둘이 나눈 대화나 일화를 모아 볼까요? ♡'}</p><button class="btn primary" data-act="mo-new">＋ 떡밥 추가</button></div>`;
+    :`<div class="empty"><div class="em">☕</div><p>${q||cat!=='전체'||who!=='all'||sort==='fav'?'조건에 맞는 일상이 없어요':'움짤 · 가로캠 · 직찍, 둘이 나눈 대화나 일화를 모아 볼까요? ♡'}</p><button class="btn primary" data-act="mo-new">＋ 일상 추가</button></div>`;
 }
 const xStatusId=u=>{const m=(u||'').match(/(?:^|\/\/|\.)(?:twitter|x)\.com\/[^/]+\/status(?:es)?\/(\d+)/);return m?m[1]:null;};
 /* X 영상 정보(썸네일·영상 파일) — 공개 미러 API(fxtwitter → vxtwitter) */
@@ -4623,7 +4631,7 @@ function openMoment(id){
   const mediaInner=moMediaHTML(x,true);
   box.innerHTML=`
     ${hasM?(!x.file&&xStatusId(u)?`<div class="mo-x" data-x="${xStatusId(u)}"><div class="mo-x-load">X 게시물 불러오는 중…</div></div>`:x.file||['gif','webp','png','jpg','jpeg','avif','mp4','webm','mov','m4v'].includes(extOf(u))?`<div class="mo-media big">${mediaInner}</div>`:`<a class="mo-media big" href="${esc(href)}" target="_blank" rel="noopener" title="원본 보기">${mediaInner}</a>`):''}
-    <div class="mv-meta">${whoBadge(x)}<span class="mo-catb">${MO_IC[x.cat]||'🍿'} ${esc(x.cat||'떡밥')}</span><span>${x.date?fmtDate(x.date):''}</span>${x.ts&&href?`<span>⏱ ${esc(x.ts)}</span>`:''}</div>
+    <div class="mv-meta">${whoBadge(x)}<span class="mo-catb">${MO_IC[x.cat]||'☕'} ${esc(x.cat||'일상')}</span><span>${x.date?fmtDate(x.date):''}</span>${x.ts&&href?`<span>⏱ ${esc(x.ts)}</span>`:''}</div>
     ${ls.length?`<div class="mv-sec mo-chat-sec">${moChatHTML(ls)}</div>`:''}
     ${x.memo?`<div class="mv-sec"><h4>📝 일화 · 기록</h4><div class="mv-memo">${tsHTML(x.memo,u)}</div></div>`:''}
     ${evs.length?`<div class="pl">${evs.map(e=>`<button class="ev-link" data-ev="${e.id}" title="스케줄 보기" style="--c:${EV_COLOR[e.type]||GRAY_C}"><i></i>${esc(e.title)}</button>`).join('')}</div>`:''}
@@ -4705,13 +4713,13 @@ function editMoment(id,preset){
   const x=id?moList().find(m=>m.id===id):null;
   const mOpts=[['','— 연결 안 함 —'],...S.media.slice().sort(byDateDesc).map(m=>[m.id,`${m.title}${m.date?' · '+fmtDate(m.date):''}`])];
   let evl;
-  openForm({title:x?'떡밥 수정':'🍿 떡밥 추가',
+  openForm({title:x?'일상 수정':'☕ 일상 추가',
     value:x||{who:ui.moments.who!=='all'?ui.moments.who:'cp',cat:ui.moments.cat!=='전체'?ui.moments.cat:'움짤',date:today(),...(preset||{})},
     fields:[
       {key:'cat',label:'종류',type:'select',options:MO_CATS.map(c=>[c,`${MO_IC[c]} ${c}`]),half:true},
       {key:'date',label:'날짜',type:'date',half:true},
       {key:'title',label:'제목 (선택)',placeholder:'예) 서로 머리 쓰다듬어 준 순간'},
-      {key:'who',label:'누구 떡밥?',type:'select',options:whoOpts(),half:true},
+      {key:'who',label:'누구의 일상?',type:'select',options:whoOpts(),half:true},
       {key:'ts',label:'영상 시간 (선택)',half:true,placeholder:'예) 12:34'},
       {key:'file',label:'🎞️ 움짤 · 영상 · 사진 첨부 (가로로 보여요)',type:'custom',build:st=>moFileBuilder(st.file)},
       {key:'url',label:'🔗 링크 (유튜브 · X · 인스타 · 위버스 · 움짤 주소 등)',type:'url',placeholder:'https://...'},
@@ -4719,13 +4727,13 @@ function editMoment(id,preset){
       {key:'memo',label:'📝 일화 · 기록',type:'textarea',rows:3,placeholder:'둘 사이에 있었던 일, 그날 분위기, 꼭 기억하고 싶은 것…'},
       {key:'eventIds',label:'📅 스케줄과 연결 (선택)',type:'custom',build:(st,form)=>{evl=eventLinker({initial:st.eventIds||[],getDate:()=>form.querySelector('input[type=date]')?.value});return evl;}},
       {key:'mediaId',label:'🎬 미디어 탭 영상과 연결 (선택)',type:'select',options:mOpts},
-      {key:'fav',label:'즐겨찾기',type:'checkbox',hint:'♥ 최애 떡밥'},
+      {key:'fav',label:'즐겨찾기',type:'checkbox',hint:'♥ 최애 일상'},
     ],
     submitText:x?'저장':'추가',
     onSave:async v=>{
       if(!v.file&&!v.url&&!v.mediaId&&!(v.lines||[]).length&&!v.memo&&!v.title)throw (toast('움짤 · 링크 · 대화 · 일화 중 하나는 넣어 주세요'),new Error('empty'));
       const rec={...(x||{}),...v};
-      await save('moments',rec);toast(x?'수정했어요':'떡밥을 저장했어요 🍿');render();},
+      await save('moments',rec);toast(x?'수정했어요':'일상을 저장했어요 ☕');render();},
     onDelete:x?async()=>{await removeItem('moments',x.id);render();}:null});
 }
 function randomMoment(){
@@ -4737,7 +4745,7 @@ function homeMomentHTML(){
   const favs=list.filter(q=>q.fav),pool=favs.length?favs:list;
   const x=pool[Math.floor(Date.now()/864e5)%pool.length],ls=moLines(x);
   return `<div class="card pad home-mo">
-    <h3 class="sec-title">🍿 오늘의 떡밥 <span class="grow"></span><button class="link-btn" data-act="go" data-tab="moments">전체 ›</button></h3>
+    <h3 class="sec-title">☕ 오늘의 일상 <span class="grow"></span><button class="link-btn" data-act="go" data-tab="moments">전체 ›</button></h3>
     <div class="hm-row" data-act="mo-view" data-id="${x.id}">
       <div class="mo-media${moHasMedia(x)?'':' nomedia'}">${moMediaHTML(x)}</div>
       <div class="hm-t"><b>${esc(moTitle(x))}</b>${ls.length&&moHasMedia(x)?moChatHTML(ls.slice(0,2)):x.memo&&moHasMedia(x)?`<p>${esc(x.memo)}</p>`:''}<div class="mo-meta">${whoBadge(x)}<span>${x.date?fmtDate(x.date):''}</span></div></div>
@@ -4745,7 +4753,7 @@ function homeMomentHTML(){
   </div>`;
 }
 const moImg=x=>x.file&&!isVid(x.file)?purl(x.file):(()=>{const u=moUrl(x),yt=ytId(u),md=moMedia(x),xi=xInfo(x);return xi&&xi.thumb?xi.thumb:md&&md.thumb?purl(md.thumb):yt?`https://i.ytimg.com/vi/${yt}/mqdefault.jpg`:['gif','webp','png','jpg','jpeg'].includes(extOf(u))?u:'';})();
-/* 예전 어록 → 떡밥 '대화'로 옮기기 (한 번만, 원본은 남겨 둬요) */
+/* 예전 어록 → 일상 '대화'로 옮기기 (한 번만, 원본은 남겨 둬요) */
 async function migrateMoments(){
   if(settings.momentsMigrated)return false;
   const qs=Array.isArray(settings.quotes)?settings.quotes:[];
@@ -4756,7 +4764,7 @@ async function migrateMoments(){
       mediaId:q.mediaId||'',ts:q.ts||'',url:q.mediaId?'':(q.url||''),fav:!!q.fav,created:q.created||Date.now()});
   }
   settings.momentsMigrated=true;
-  if(qs.length)setTimeout(()=>toast(`어록 ${qs.length}개를 🍿 떡밥 탭의 '대화'로 옮겼어요`),900);
+  if(qs.length)setTimeout(()=>toast(`어록 ${qs.length}개를 ☕ 일상 탭의 '대화'로 옮겼어요`),900);
   return true;
 }
 
@@ -4769,7 +4777,7 @@ function onThisDay(){
   S.media.forEach(m=>{if(hit(m.date)){const yt=ytId(m.url);out.push({k:'media',ago:ago(m.date),date:m.date,title:m.title,img:m.thumb?purl(m.thumb):yt?`https://i.ytimg.com/vi/${yt}/mqdefault.jpg`:'',act:'media-view',id:m.id,ic:'🎬'});}});
   S.diary.forEach(d=>{if(hit(d.date))out.push({k:'diary',ago:ago(d.date),date:d.date,title:d.title||'오늘의 덕질',img:'',act:'diary-edit',id:d.id,ic:d.mood||'📔'});});
   S.events.forEach(e=>{if(!e.yearly&&!e.canceled&&hit(e.date))out.push({k:'ev',ago:ago(e.date),date:e.date,title:e.title,img:'',act:'ev-edit',id:e.id,ic:'📅'});});
-  moList().forEach(q=>{if(hit(q.date))out.push({k:'moment',ago:ago(q.date),date:q.date,title:moTitle(q),img:moImg(q),act:'mo-view',id:q.id,ic:'🍿'});});
+  moList().forEach(q=>{if(hit(q.date))out.push({k:'moment',ago:ago(q.date),date:q.date,title:moTitle(q),img:moImg(q),act:'mo-view',id:q.id,ic:'☕'});});
   return out.sort((a,b)=>a.ago-b.ago);
 }
 function onThisDayHTML(){
@@ -4797,7 +4805,7 @@ function searchAll(q){
   add('music','🎵 음악',S.music.filter(m=>has(m.title,m.album,m.ostOf,m.lyric,m.memo)).sort(byDateDesc).map(m=>({id:m.id,t:m.title,s:[m.type,musicYear(m),m.album||m.ostOf].filter(Boolean).join(' · ')})));
   add('filmo','🎞️ 필모',S.filmo.filter(f=>has(f.title,f.uu,f.save,f.memo,f.period,...Object.values(f.epLog||{}).map(x=>x&&x.m))).map(f=>({id:f.id,t:f.title,s:[f.year,f.lead,epHit(f,ql)].filter(Boolean).join(' · ')})));
   add('diary','📔 덕질일기',S.diary.filter(d=>has(d.title,dkText(d))).sort(byDateDesc).map(d=>({id:d.id,t:d.title||'오늘의 덕질',s:fmtDate(d.date)})));
-  add('moment','🍿 떡밥',moList().filter(x=>has(x.title,x.memo,x.cat,...moLines(x).map(l=>l.t))).map(x=>({id:x.id,t:moTitle(x),s:[fmtDate(x.date),whoLabel(whoOf(x)),x.cat].filter(Boolean).join(' · ')})));
+  add('moment','☕ 일상',moList().filter(x=>has(x.title,x.memo,x.cat,...moLines(x).map(l=>l.t))).map(x=>({id:x.id,t:moTitle(x),s:[fmtDate(x.date),whoLabel(whoOf(x)),x.cat].filter(Boolean).join(' · ')})));
   add('bk','💫 드림리스트',bucketList().filter(b=>has(b.text)).map(b=>({id:b.id,t:b.text,s:b.done?'🎉 이뤄졌어요':'꿈꾸는 중'})));
   const pr=[...MEMBERS.map(m=>m.id),'pair'].filter(id=>{const p=prof(id);return has(p.name,p.intro,p.chem,p.title,...(p.extra||[]).map(r=>r.k+' '+r.v));});
   add('prof','💞 프로필',pr.map(id=>({id,t:id==='pair'?(prof('pair').title||'우셉'):memberName(id),s:'프로필'})));
@@ -4811,7 +4819,7 @@ function markHTML(text,q){
 }
 function openSearch(){
   if(document.querySelector('dialog.search-dlg'))return;
-  const inp=el('input',{type:'search',class:'gs-in',placeholder:'일정 · 사진 · 영상 · 노래 · 작품 · 일기 · 떡밥 한 번에 검색'});
+  const inp=el('input',{type:'search',class:'gs-in',placeholder:'일정 · 사진 · 영상 · 노래 · 작품 · 일기 · 일상 한 번에 검색'});
   const res=el('div',{class:'gs-res'});
   const more={};
   const draw=()=>{
@@ -5145,7 +5153,7 @@ function openMediaView(id){
     ${sc.length&&yt?`<div class="mv-sec"><h4>⏱ 장면 바로가기 <small>${sc.length}개</small></h4><div class="mv-scenes">${sc.map(x=>`<a class="mv-sc" href="${esc(ytAt(m.url,x.sec))}" target="_blank" rel="noopener"><b>▶ ${esc(x.ts)}</b><span>${esc(x.label||'이 장면부터 보기')}</span></a>`).join('')}</div></div>`:''}
     ${(r=>r?`<div class="mv-sec"><h4>📝 메모</h4><div class="mv-memo">${tsHTML(r,m.url)}</div></div>`:'')(sc.length&&yt?memoRest(m.memo):m.memo)}
     ${setOf(m).length?`<div class="mv-sec mv-set">${setlistCardHTML(m).replace('<details class="sl-card">','<details class="sl-card" open>')}</div>`:''}
-    ${qs.length?`<div class="mv-sec"><h4>🍿 이 영상의 떡밥 <small>${qs.length}개</small></h4>${qs.map(q=>`<button class="mv-q" data-q="${q.id}"><span>${esc(moTitle(q))}</span>${q.ts?`<small>${esc(q.ts)}</small>`:''}</button>`).join('')}</div>`:''}`;
+    ${qs.length?`<div class="mv-sec"><h4>☕ 이 영상의 일상 <small>${qs.length}개</small></h4>${qs.map(q=>`<button class="mv-q" data-q="${q.id}"><span>${esc(moTitle(q))}</span>${q.ts?`<small>${esc(q.ts)}</small>`:''}</button>`).join('')}</div>`:''}`;
   const acts=el('div',{class:'m-actions'},
     el('span',{class:'grow'}),
     href?el('a',{class:'btn',href,target:'_blank',rel:'noopener'},'▶ 영상 보기'):null,
@@ -5331,18 +5339,18 @@ function openStats(){
     const totals=D.keys.map(tot),max=Math.max(1,...totals),peak=D.keys[totals.indexOf(Math.max(...totals))];
     const topCat=Object.entries(D.cat).sort((a,b)=>b[1]-a[1]);
     const catRows=topCat.slice(0,6);if(topCat.length>6)catRows.push(['기타 분류',topCat.slice(6).reduce((a,b)=>a+b[1],0)]);
-    const whoRows=['cp',...MEMBERS.map(m=>m.id),'dexx'].filter(w=>D.who[w]).map(w=>[`${whoTagH(w)} ${esc(whoLabel(w))}`,D.who[w]]);
+    const whoRows=['cp',...MEMBERS.map(m=>m.id),'dexx','me'].filter(w=>D.who[w]).map(w=>[`${whoTagH(w)} ${esc(whoLabel(w))}`,D.who[w]]);
     const songRows=Object.entries(D.songs).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>[esc(k),v]);
     const moodTop=Object.entries(D.moods).sort((a,b)=>b[1]-a[1]).slice(0,5);
     const label=yr==='all'?'전체 기간':`${yr}년`;
-    const tiles=[['📅',D.ev.length,'스케줄'],['🖼️',D.gal.length,`갤러리 · 사진 ${D.photos}장`],['🎬',D.med.length,'미디어'],['📔',new Set(D.dia.map(d=>d.date)).size,'일기 쓴 날'],['🎵',D.mus.length,'발매곡'],['🍿',D.qts.length,'떡밥'],['🎉',D.dreams.length,'이뤄진 드림'],['✈️',D.countries.length,'해외 나라']];
+    const tiles=[['📅',D.ev.length,'스케줄'],['🖼️',D.gal.length,`갤러리 · 사진 ${D.photos}장`],['🎬',D.med.length,'미디어'],['📔',new Set(D.dia.map(d=>d.date)).size,'일기 쓴 날'],['🎵',D.mus.length,'발매곡'],['☕',D.qts.length,'일상'],['🎉',D.dreams.length,'이뤄진 드림'],['✈️',D.countries.length,'해외 나라']];
     box.innerHTML=`
       <div class="st-years">${[...ys,'all'].map(y=>`<button class="fchip${y===yr?' on':''}" data-yr="${y}">${y==='all'?'전체':y+'년'}</button>`).join('')}</div>
       <div class="st-hero"><span>📊 ${label} 우셉 덕질 결산</span><b>${totals.reduce((a,b)=>a+b,0).toLocaleString()}</b><small>개의 기록을 남겼어요${totals.some(Boolean)?` · 가장 바빴던 ${yr==='all'?'해':'달'}: <em>${D.labOf(peak)}</em>`:''}</small></div>
       <div class="st-tiles">${tiles.map(([i,n,l])=>`<div class="st-tile"><i>${i}</i><b>${n.toLocaleString()}</b><small>${l}</small></div>`).join('')}</div>
-      <div class="st-sec"><h4>${yr==='all'?'연도별':'월별'} 기록 <small>스케줄 · 갤러리 · 미디어 · 일기 · 떡밥</small></h4>
+      <div class="st-sec"><h4>${yr==='all'?'연도별':'월별'} 기록 <small>스케줄 · 갤러리 · 미디어 · 일기 · 일상</small></h4>
         <div class="vb" role="img" aria-label="${yr==='all'?'연도별':'월별'} 기록 수">${D.keys.map((k,i)=>{const b=D.bk[k],n=totals[i];
-          return `<div class="vb-c" tabindex="0"><div class="vb-tip"><b>${D.labOf(k)} · ${n}개</b>📅 ${b.ev} · 🖼️ ${b.gal} · 🎬 ${b.med}<br>📔 ${b.dia} · 🍿 ${b.qt}</div>
+          return `<div class="vb-c" tabindex="0"><div class="vb-tip"><b>${D.labOf(k)} · ${n}개</b>📅 ${b.ev} · 🖼️ ${b.gal} · 🎬 ${b.med}<br>📔 ${b.dia} · ☕ ${b.qt}</div>
             <span class="vb-v">${n&&(k===peak)?n:''}</span><span class="vb-b" style="height:${n?Math.max(3,n/max*100):0}%"></span><span class="vb-l">${esc(D.labOf(k).replace('월',''))}</span></div>`;}).join('')}</div>
         ${yr!=='all'?'<div class="vb-unit">월</div>':''}
       </div>
@@ -5479,7 +5487,8 @@ function openEventView(ev,ds){
     ${ev.canceled&&ev.cancelNote?`<div class="evv-sec"><b>🚫 취소 사유</b> ${esc(ev.cancelNote)}</div>`:''}
     ${tr?`<div class="evv-sec evv-trip"><span class="tr-flag">${tripFlag(ev)}</span><span><b>${esc(tripCountry(ev))}${ev.city?' '+esc(ev.city):''}</b><small>✈️ ${md(tr.dep)}${ev.departTime?' '+esc(ev.departTime):''} 출국 · 🛬 ${md(tr.ret)}${ev.returnTime?' '+esc(ev.returnTime):''} 입국</small></span></div>`:''}
     ${ev.memo?`<div class="evv-sec evv-memo">${esc(ev.memo).replace(/\n/g,'<br>')}</div>`:''}
-    <div class="evv-blk"><h4>🎬 연결된 미디어 <small>${meds.length}개</small></h4>
+    ${ev.link?`<a class="btn evv-link" href="${esc(safeUrl(ev.link))}" target="_blank" rel="noopener" data-ext="1">🔗 ${esc(ev.who==='me'||ev.type==='티켓팅'?'예매 · 공지 페이지 열기':'링크 열기')}</a>`:''}
+    ${ev.who==='me'&&!meds.length&&!posts.length?'':`<div class="evv-blk"><h4>🎬 연결된 미디어 <small>${meds.length}개</small></h4>
       ${meds.length?`<div class="evv-media">${meds.map(m=>{const yt=ytId(m.url),th=m.thumb?purl(m.thumb):yt?`https://i.ytimg.com/vi/${yt}/mqdefault.jpg`:'';const sc=tsScenes(m.memo).length;
         return `<button class="evv-m" data-media="${m.id}" title="${esc(m.title)}"><span class="evv-mth">${th?`<img src="${th}" alt="" onerror="this.remove()">`:''}<i>${esc(platformOf(m.url)||'🎬')}</i>${m.url?'<em>▶</em>':''}</span><b>${esc(m.title)}</b><small>${esc([fmtDate(m.date),m.cat,sc?`⏱ 장면 ${sc}`:'',setOf(m).length?`🎶 ${setOf(m).length}곡`:''].filter(Boolean).join(' · '))}</small></button>`;}).join('')}</div>`
         :'<p class="muted evv-none">아직 이 일정과 연결된 영상이 없어요.</p>'}
@@ -5487,8 +5496,8 @@ function openEventView(ev,ds){
     <div class="evv-blk"><h4>📷 연결된 갤러리 <small>${posts.length}개</small></h4>
       ${posts.length?`<div class="evv-gal">${posts.map(p=>{const ph=(p.photos||[])[0];return `<button data-post="${p.id}" title="${esc(p.title||'')}">${ph?`<img src="${purl(ph)}" alt="">`:`<span>${esc((p.title||p.content||'').slice(0,14))}</span>`}${(p.photos||[]).length>1?`<em>+${p.photos.length-1}</em>`:''}</button>`;}).join('')}</div>`
         :'<p class="muted evv-none">아직 이 일정과 연결된 게시물이 없어요.</p>'}
-      <button class="btn sm" data-addpost="1">＋ 이 일정으로 갤러리 쓰기</button></div>
-    ${qs.length?`<div class="evv-blk"><h4>🍿 이 일정의 떡밥 <small>${qs.length}개</small></h4>${qs.map(q=>`<button class="mv-q" data-q="${q.id}"><span>${esc(moTitle(q))}</span>${q.ts?`<small>${esc(q.ts)}</small>`:''}</button>`).join('')}</div>`:''}`;
+      <button class="btn sm" data-addpost="1">＋ 이 일정으로 갤러리 쓰기</button></div>`}
+    ${qs.length?`<div class="evv-blk"><h4>☕ 이 일정의 일상 <small>${qs.length}개</small></h4>${qs.map(q=>`<button class="mv-q" data-q="${q.id}"><span>${esc(moTitle(q))}</span>${q.ts?`<small>${esc(q.ts)}</small>`:''}</button>`).join('')}</div>`:''}`;
   box.append(el('div',{class:'m-actions'},
     el('button',{type:'button',class:'btn ghost',onclick:()=>{d.close();jumpToEvent(ev,at);}},'📅 달력에서 보기'),
     el('span',{class:'grow'}),
@@ -5598,6 +5607,7 @@ const ACT={
   'dc-today':()=>{const d=new Date();ui.diary.y=d.getFullYear();ui.diary.m=d.getMonth();LIST.diary();},
   'diary-new-on':a=>openDiaryEditor({date:a.dataset.date}),
 };
+ACT['ev-add-me']=()=>editEvent(null,ui.cal.sel||today(),{who:'me',type:EV_TYPES.includes('티켓팅')?'티켓팅':EV_TYPES[0],star:true});
 ACT['ev-add-counter']=()=>editEvent(null,null,{title:'데뷔',type:'기념일',yearly:true,counter:true});
 main.addEventListener('click',e=>{
   const a=e.target.closest('[data-act]');if(!a||!main.contains(a))return;
